@@ -1,0 +1,3 @@
+import {z} from 'zod';
+export const readingSchema=z.object({value:z.coerce.number().int().min(40).max(600),slot:z.enum(['morning','after_breakfast','after_lunch','after_dinner']),date:z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/).refine(v=>{const d=new Date(v+'T00:00:00Z');return !Number.isNaN(d.valueOf())&&d.toISOString().slice(0,10)===v},'Invalid date')});
+export function validateReading(input,today=new Date().toISOString().slice(0,10)){const parsed=readingSchema.safeParse(input);if(!parsed.success)return {ok:false,error:parsed.error.issues[0].message};if(parsed.data.date>today)return {ok:false,error:'Future dates are not allowed.'};return {ok:true,data:parsed.data}}
