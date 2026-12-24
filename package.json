@@ -1,0 +1,1 @@
+{"name":"sweety-glucose-tracker","private":true,"workspaces":["server","client"],"scripts":{"dev":"concurrently -k \"npm:api\" \"npm:web\"","api":"npm --workspace server run dev","web":"npm --workspace client run dev","build":"npm --workspace client run build","test":"npm --workspace server test"},"devDependencies":{"concurrently":"^9.1.2"}}
